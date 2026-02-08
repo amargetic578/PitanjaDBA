@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="hr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Priprema za ispit — pitalice (A/B/C) + eseji + zadaci</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="wrap">
+    <div class="header">
+      <div class="title">
+        <h1>Priprema za ispit (A/B/C pitalice)</h1>
+        <p>
+          Odaberite modul, broj pitanja i krenite. Rezultat se računa odmah.
+          Eseji imaju „ključne točke” i primjer odgovora za samoprovjeru, a zadaci su za domaću zadaću.
+        </p>
+      </div>
+
+      <div class="controls">
+        <select id="moduleSelect" aria-label="Modul"></select>
+        <label class="badge" title="Broj pitanja u pitalici">
+          <span>Broj:</span>
+          <input id="countInput" type="number" min="3" max="25" step="1" value="10" style="width:86px" />
+        </label>
+        <button id="startBtn" class="primary">Kreni</button>
+        <button id="resetBtn" class="ghost" title="Resetiraj rezultat i odabir">Reset</button>
+      </div>
+    </div>
+
+    <div class="grid">
+      <aside class="card">
+        <h2>Status</h2>
+        <div class="stack">
+          <div class="row">
+            <span class="badge"><span>Modul:</span> <b id="moduleBadge">—</b></span>
+            <span class="badge"><span>Tip:</span> <b id="typeBadge">—</b></span>
+          </div>
+
+          <div class="row">
+            <span class="badge"><span>Točno:</span> <b id="correctBadge">0</b></span>
+            <span class="badge"><span>Netočno:</span> <b id="wrongBadge">0</b></span>
+            <span class="badge"><span>Ukupno:</span> <b id="totalBadge">0</b></span>
+          </div>
+
+          <div class="progress" aria-label="Napredak"><div id="progressBar"></div></div>
+          <div class="small" id="progressText">—</div>
+
+          <div class="hr"></div>
+
+          <h2>Način rada</h2>
+          <div class="qtype-tabs" role="tablist" aria-label="Odabir tipa">
+            <button id="tabMc" class="active" role="tab" aria-selected="true">Pitalice (A/B/C)</button>
+            <button id="tabEssay" role="tab" aria-selected="false">Eseji (samoprovjera)</button>
+            <button id="tabTask" role="tab" aria-selected="false">Zadaci (za doma)</button>
+          </div>
+
+          <div class="small">
+            Tipkovnica: <span class="kbd">A</span>, <span class="kbd">B</span>, <span class="kbd">C</span> za brze odgovore (u pitalicama).
+          </div>
+
+          <footer>
+            Napomena: Pitanja su namjerno formulirana drugačije od ispita, ali pokrivaju iste ishode/teme.
+          </footer>
+        </div>
+      </aside>
+
+      <main class="card">
+        <div id="stage"></div>
+      </main>
+    </div>
+  </div>
+
+  <script src="questions.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
